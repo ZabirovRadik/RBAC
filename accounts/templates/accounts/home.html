@@ -1,0 +1,24 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<h2>Добро пожаловать в клинику "Здоровье"</h2>
+<p>Мы предоставляем качественные медицинские услуги для наших пациентов.</p>
+
+{% if not user.is_authenticated %}
+<div style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 5px;">
+    <h3>Доступ к системе</h3>
+    <p>Пожалуйста, <a href="{% url 'login' %}" style="color: #007bff; text-decoration: none;">войдите в систему</a> для доступа к вашему аккаунту.</p>
+    <p>Если у вас нет учетной записи, обратитесь к администратору клиники.</p>
+</div>
+{% endif %}
+
+<div style="margin-top: 30px;">
+    <h3>Наши услуги:</h3>
+    <ul>
+        <li>Консультации специалистов</li>
+        <li>Диагностика и обследования</li>
+        <li>Лечение и профилактика</li>
+        <li>Экстренная медицинская помощь</li>
+    </ul>
+</div>
+{% endblock %}

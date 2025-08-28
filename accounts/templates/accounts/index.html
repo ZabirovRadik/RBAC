@@ -1,0 +1,15 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<h2>Главная страница</h2>
+<p>Добро пожаловать в систему клиники.</p>
+
+{% if user.profile.role.group.name == 'Администратор' or user.profile.role.group.name == 'Врач' %}
+    <p><a href="{% url 'accounts:doctor_dashboard' %}">Перейти в панель управления</a></p>
+{% endif %}
+
+{% if user.profile.role.group.name == 'Пациент' %}
+    <p><a href="{% url 'accounts:patient_dashboard' %}">Перейти в мой кабинет</a></p>
+{% endif %}
+
+{% endblock %}
